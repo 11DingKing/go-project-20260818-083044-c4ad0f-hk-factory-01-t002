@@ -1,0 +1,25 @@
+http:
+  port: 46043
+  read_timeout: 30s
+  write_timeout: 30s
+  idle_timeout: 120s
+  shutdown_timeout: 15s
+storage:
+  data_dir: ./data
+  wal_sync: true
+  snapshot_interval_seconds: 300
+  compaction_interval_seconds: 3600
+  max_wal_entries: 50000
+ingest:
+  delivery_dir: ./data/dropzone
+  scan_interval_seconds: 10
+  quarantine_dir: ./data/quarantine
+billing:
+  batch_window: monthly
+  dispute_timeout_seconds: 86400
+subscription:
+  max_clients: 100
+  buffer_size: 256
+logging:
+  level: info
+  format: json
